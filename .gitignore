@@ -9,5 +9,6 @@ npm-debug.log*
 coverage/
 .DS_Store
 Thumbs.db
+# IDE / Editor
 .vscode/
 .idea/
