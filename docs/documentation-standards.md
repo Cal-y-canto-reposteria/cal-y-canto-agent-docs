@@ -45,6 +45,7 @@ Before any commit, or when documenting a change, **review which files need updat
 - **Backend library, ORM, or infra changes** → update `docs/backend-standards.md`
 - **Frontend library, routing, or build changes** → update `docs/frontend-standards.md`
 - **Documentation process changes** → update this file
+- **OpenSpec workflow or command changes** → update `docs/openspec-guide.md`
 - **New module or endpoint** → update `docs/data-model.md` and the corresponding repo `docs/` folder
 
 Update each file in English, maintaining consistency.

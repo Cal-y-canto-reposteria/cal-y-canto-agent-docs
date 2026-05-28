@@ -21,6 +21,7 @@ Cal y Canto is a two-repository TypeScript project:
 │   ├── documentation-standards.md # Docs structure and maintenance
 │   ├── data-model.md              # Domain entities and DB schema
 │   ├── development_guide.md       # Setup and workflow guide
+│   ├── openspec-guide.md          # Guía OpenSpec (flujo, CLI, capacidades)
 │   └── openspec-tasks-mandatory-steps.md
 ├── ai-specs/
 │   ├── agents/                    # Agent role definitions
@@ -82,13 +83,27 @@ cd ../services-cal-y-canto && npm install && npm run start:dev
 cd ../frontend-cal-y-canto && npm install && npm run dev
 ```
 
-## OpenSpec Workflow
+## OpenSpec (desarrollo guiado por especificaciones)
+
+OpenSpec vive en **este repositorio**. El diseño de features (proposal, specs, design, tasks) se hace aquí; el código se implementa en `services-cal-y-canto` y `frontend-cal-y-canto`.
+
+**Guía completa (conducto regular, CLI, capacidades del framework):** [docs/openspec-guide.md](./docs/openspec-guide.md)
+
+### Flujo rápido
+
+```text
+/enrich-us <idea>              # opcional — ticket listo para implementar
+/opsx:explore                  # opcional — explorar antes de comprometer alcance
+/opsx:propose <change-name>    # diseño: proposal + specs + design + tasks
+/opsx:apply <change-name>      # implementar tarea por tarea en los repos de código
+/opsx:archive <change-name>    # archivar y fusionar specs vivas
+/commit                        # opcional — commit + PR
+```
 
 ```bash
-/opsx:propose <change-name>   # Design a new change (proposal + design + tasks)
-/opsx:apply <change-name>     # Implement tasks one by one
-/opsx:archive <change-name>   # Finalize and archive after verification
-/opsx:explore                 # Think through a problem before proposing
+npm install -g @fission-ai/openspec@latest   # CLI (desde la raíz de este repo)
+openspec list
+openspec status --change <change-name>
 ```
 
 ## Skills

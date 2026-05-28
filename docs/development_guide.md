@@ -96,6 +96,8 @@ From `cal-y-canto-agent-docs/`:
 
 ## OpenSpec Workflow
 
+See the full guide (Spanish): [openspec-guide.md](./openspec-guide.md)
+
 ```bash
 npm install -g @fission-ai/openspec@latest
 cd cal-y-canto-agent-docs
