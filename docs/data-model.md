@@ -61,26 +61,64 @@ class ProductModel {
 | 2 | Brownie clásico (backend) / Cupcakes surtidos (frontend mock) | 12 000 / 36 000 |
 | 3 | Brownie clásico (frontend mock only) | 12 000 |
 
+### Recipe (`recipes` table)
+
+Represents a preparation recipe for the admin panel.
+
+```prisma
+model recipe {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(120)
+  description String?  @db.Text
+  ingredients String   @db.Text
+  steps       String   @db.Text
+  is_active   Boolean  @default(true)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  @@map("recipes")
+}
+```
+
+**Domain model (backend):**
+
+```ts
+class RecipeModel extends BaseModel {
+  readonly name: string
+  readonly description?: string | null
+  readonly ingredients: string[]   // JSON array stored as text in DB
+  readonly steps: string
+  readonly isActive: boolean
+}
+```
+
+**Domain model (frontend):**
+
+```ts
+class RecipeModel {
+  id: number
+  name: string
+  description?: string | null
+  ingredients: string[]
+  steps: string
+  isActive: boolean
+}
+```
+
+**Seed data (development):**
+
+| id | name |
+| --- | --- |
+| 1 | Alfajores |
+| 2 | Torta de naranja con semillas de amapola |
+| 3 | Galletas New York |
+
 ## Planned Entities (not yet implemented)
 
 The following entities correspond to admin panel modules that are currently stubs. Domain models, DTOs, and database tables must be created when implementing each module.
 
-### Recipe
+### Recipe (removed — now implemented)
 
-Represents a preparation recipe associated with one or more products.
-
-**Proposed fields:**
-
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id` | Int | PK autoincrement |
-| `name` | String | Recipe name |
-| `description` | Text? | Optional |
-| `ingredients` | Text | JSON or separate table TBD |
-| `steps` | Text | Preparation steps |
-| `is_active` | Boolean | Default true |
-| `created_at` | DateTime | |
-| `updated_at` | DateTime | |
+Moved to **Current Entities** above.
 
 ### Cost
 
