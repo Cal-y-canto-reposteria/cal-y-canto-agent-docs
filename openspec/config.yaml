@@ -1,0 +1,92 @@
+schema: spec-driven
+
+# =============================================================================
+# CAL Y CANTO — OPENSPEC CONFIGURATION
+# Central documentation repository: cal-y-canto-agent-docs (this repo, ".")
+# All paths are relative to the root of cal-y-canto-agent-docs.
+# =============================================================================
+
+context: |
+  # Project Overview
+  Cal y Canto is a two-repository TypeScript platform for an artisan bakery:
+    - . (cal-y-canto-agent-docs)   — central documentation, standards, and AI specs (this repo)
+    - ../services-cal-y-canto      — NestJS REST API (products, auth, recipes, costs, accounting, contacts)
+    - ../frontend-cal-y-canto      — React 19 + Vite + Tailwind (public site + admin panel)
+
+  There is NO serverless layer in Cal y Canto.
+
+  # Source of Truth
+  The single cross-cutting source of truth is: docs/base-standards.md
+  All domain standards derive from it and must not contradict it.
+
+  # Domain Standards
+  - Backend:       docs/backend-standards.md
+  - Frontend:      docs/frontend-standards.md
+  - Documentation: docs/documentation-standards.md
+
+  # Technical References
+  - Data model: docs/data-model.md
+  - Development guide: docs/development_guide.md
+
+  # Agent Specifications (domain-to-agent mapping)
+  Each domain maps to a dedicated agent spec. Apply consistently in all routing,
+  task assignment, and implementation decisions:
+    - backend  → ai-specs/agents/backend-developer.md
+    - frontend → ai-specs/agents/frontend-developer.md
+
+  # Workflow Guide
+  Skills directory: ai-specs/skills/
+  Available skills: commit, enrich-us, update-docs, code-auditing
+
+  # Documentary Discovery — Sibling Repositories
+  When generating proposals, specs, or tasks involving a sibling repo,
+  discover its documentation in this order:
+
+  ## ../services-cal-y-canto (backend)
+  Purpose: NestJS 10 REST API. Hexagonal architecture, Prisma + MySQL, JWT auth.
+  Tech stack: NestJS, TypeScript, Prisma 5.22, MySQL 8, class-validator, @nestjs/swagger.
+  Discovery order:
+    1. ../services-cal-y-canto/README.md               (exists)
+    2. ../services-cal-y-canto/docs/                   (exists — architecture, modules, API, DB, auth, env, OpenAPI)
+    3. ../services-cal-y-canto/src/                    (source of truth for current structure)
+    4. Technical refs: ../services-cal-y-canto/prisma/schema.prisma, ../services-cal-y-canto/src/config/
+
+  ## ../frontend-cal-y-canto (frontend)
+  Purpose: React 19 + Vite + Tailwind. Hexagonal architecture, public site + admin panel.
+  Tech stack: React 19, TypeScript, Vite 6, Tailwind CSS 4, shadcn/ui, React Router 7.
+  Discovery order:
+    1. ../frontend-cal-y-canto/README.md               (exists)
+    2. ../frontend-cal-y-canto/docs/                   (exists — architecture, modules, routing, env, API integration)
+    3. ../frontend-cal-y-canto/src/                    (source of truth for current structure)
+    4. Technical refs: ../frontend-cal-y-canto/vite.config.ts, ../frontend-cal-y-canto/tsconfig.app.json
+
+  # Documented Gaps (do not invent missing files — register gaps instead)
+  The following items are required but do not yet exist:
+    - docs/api-spec.yml                                (no OpenAPI YAML in this hub yet)
+    - ../services-cal-y-canto/ai-specs/                (no AI specs directory in backend repo)
+    - ../frontend-cal-y-canto/ai-specs/                (no AI specs directory in frontend repo)
+
+rules:
+  proposal:
+    - Reference docs/base-standards.md as the cross-cutting baseline.
+    - Identify the primary domain (backend or frontend) and include the corresponding domain standard and agent spec.
+    - If the change spans both domains, list all relevant domain standards and agent specs.
+    - If a required file is listed as a gap above, note it explicitly in the proposal and recommend creating it first.
+    - Always include the affected sibling repository paths (relative to cal-y-canto-agent-docs root).
+    - No serverless domain in Cal y Canto — do not reference serverless patterns.
+
+  specs:
+    - Map every requirement to its domain: backend or frontend.
+    - Reference the domain agent spec from ai-specs/agents/ for implementation guidance.
+    - API contracts must be consistent with docs/data-model.md.
+    - All DTOs use class-validator (backend). All domain models are pure TypeScript.
+
+  tasks:
+    - Assign each task to the correct domain agent using the domain-to-agent mapping above.
+    - backend tasks  → ai-specs/agents/backend-developer.md (target: ../services-cal-y-canto)
+    - frontend tasks → ai-specs/agents/frontend-developer.md (target: ../frontend-cal-y-canto)
+    - Include the relative path to the target sibling repository for each task.
+    - Follow the workflow defined in ai-specs/skills/ for all task types.
+    - Break tasks into chunks of max 2 hours of work.
+    - Prefix each task with its domain label: [backend] or [frontend].
+    - Follow mandatory steps from docs/openspec-tasks-mandatory-steps.md.

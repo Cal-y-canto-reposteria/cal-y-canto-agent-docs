@@ -1,0 +1,19 @@
+{
+  "name": "cal-y-canto-agent-docs",
+  "version": "1.0.0",
+  "description": "Central documentation, standards, and AI agent configuration for Cal y Canto.",
+  "private": true,
+  "scripts": {
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cal-y-canto-reposteria/cal-y-canto-agent-docs.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.5",
+    "prettier": "^3.8.3"
+  }
+}

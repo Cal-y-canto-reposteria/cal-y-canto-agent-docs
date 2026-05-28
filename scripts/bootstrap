@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/common.sh"
+
+# Load bootstrap.env if present
+BOOTSTRAP_ENV="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/bootstrap.env"
+if [[ -f "${BOOTSTRAP_ENV}" ]]; then
+  # shellcheck disable=SC1090
+  source "${BOOTSTRAP_ENV}"
+fi
+
+log "Workspace: ${WORKSPACE_DIR}"
+mkdir -p "${WORKSPACE_DIR}"
+
+missing_urls=0
+clone_errors=0
+
+for repo in "${REPOS[@]}"; do
+  target="$(repo_path "${repo}")"
+  log ""
+  log "==> ${repo}"
+
+  if is_git_repo "${target}"; then
+    log "Already present at ${target}"
+    continue
+  fi
+
+  if [[ -e "${target}" ]]; then
+    warn "Path exists but is not a git repository: ${target}. Skipping."
+    continue
+  fi
+
+  repo_url="$(repo_url_from_env "${repo}")"
+  if [[ -z "${repo_url}" ]]; then
+    warn "No URL configured for ${repo}. Set $(echo "${repo}" | tr '[:lower:]-' '[:upper:]_')_REPO_URL in scripts/bootstrap.env to clone."
+    missing_urls=1
+    continue
+  fi
+
+  if git clone "${repo_url}" "${target}"; then
+    log "Cloned ${repo} into ${target}"
+  else
+    err "Clone failed for ${repo} (${repo_url})"
+    clone_errors=1
+  fi
+done
+
+log ""
+if [[ "${clone_errors}" -ne 0 ]]; then
+  err "Bootstrap finished with clone errors."
+  exit 1
+fi
+
+if [[ "${missing_urls}" -ne 0 ]]; then
+  warn "Bootstrap finished. Some repositories were not cloned due to missing *_REPO_URL variables."
+  warn "Copy scripts/bootstrap.env.example to scripts/bootstrap.env and fill in the URLs."
+else
+  log "Bootstrap completed."
+fi
